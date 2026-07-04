@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喵星人的日常 - 英短公仔特製版</title>
+    <style>
+        /* 全域樣式 - 貓咪溫馨色調 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif, "Microsoft JhengHei";
+        }
+
+        body {
+            background-color: #fdfbf7; 
+            color: #4a3e3d; 
+            line-height: 1.6;
+            padding-bottom: 60px; /* 為底部預留空間 */
+        }
+
+        /* 導覽列 */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(222, 184, 135, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d97d64; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #7d6b69;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d97d64;
+        }
+
+        /* Hero Banner 區 */
+        .hero {
+            background: linear-gradient(135deg, #fceade 0%, #f3d5c0 100%);
+            padding: 160px 20px 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #5c443c;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #7d6b69;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #d97d64;
+            color: white;
+            padding: 12px 35px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(217, 125, 100, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #c56850;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(217, 125, 100, 0.3);
+        }
+
+        /* 貓咪日常特色區 */
+        .features {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            text-align: center;
+            border: 1px solid #f0e6df;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #5c443c;
+        }
+
+        /* 互動冷知識區 */
+        .interactive-section {
+            background-color: #f7ede2;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .fact-box {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #d97d64;
+            font-size: 18px;
+            font-weight: 500;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== 英短公仔與對話框樣式 ===== */
+        .cat-mascot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        /* 貓咪對話框 */
+        .cat-bubble {
+            background-color: #ffffff;
+            border: 2px solid #76899c;
+            border-radius: 15px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            max-width: 200px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #4a5568;
+            position: relative;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none; /* 平時不擋住點擊 */
+        }
+
+        .cat-bubble.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 對話框的小箭頭 */
+        .cat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 40px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+        .cat-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            right: 39px;
+            border-width: 11px 11px 0;
+            border-style: solid;
+            border-color: #76899c transparent;
+            display: block;
+            width: 0;
+        }
+
+        /* 英短公仔主體 */
+        .cat-img {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            background-color: #e2e8f0;
+            transition: transform 0.2s;
+            object-fit: cover;
+        }
+
+        .cat-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 點擊時跳動的動畫效果 */
+        .bounce-animation {
+            animation: catBounce 0.5s ease;
+        }
+
+        @keyframes catBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-20px) scale(0.9); }
+            50% { transform: translateY(0) scale(1.05); }
+            70% { transform: translateY(-5px) scale(0.98); }
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #4a3e3d;
+            color: #d9c5c1;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+            .cat-mascot-container { bottom: 15px; right: 15px; }
+            .cat-img { width: 80px; height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">🐾 貓奴基地</div>
+            <nav>
+                <a href="#">首頁</a>
+                <a href="#behavior">貓咪習性</a>
+                <a href="#facts">吸貓時間</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>世界因為貓咪而完美 🐱</h1>
+        <p>歡迎來到充滿呼嚕聲與肉墊的世界，這裡紀錄了關於主子們的一切細節。</p>
+        <a href="#facts" class="btn">探索貓咪冷知識</a>
+    </section>
+
+    <section id="behavior" class="features">
+        <div class="card">
+            <div class="card-icon">💤</div>
+            <h3>睡眠藝術家</h3>
+            <p>一隻成年貓咪一天可以睡上 12 到 16 個小時，生命中有三分之二的時間都在夢鄉中度過。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>紙箱愛好者</h3>
+            <p>不管是多貴的貓窩，都比不上一個剛拆開的快遞紙箱。紙箱能給牠們帶來無與倫比的安全感。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎵</div>
+            <h3>療癒呼嚕聲</h3>
+            <p>當貓咪發出「骨碌骨碌」的聲音時，通常代表牠們感到安心、滿足，這聲音也有神奇的紓壓效果喔！</p>
+        </div>
+    </section>
+
+    <section id="facts" class="interactive-section">
+        <h2>💡 貓咪隨機冷知識</h2>
+        <p>點擊下方按鈕，看看你有多了解家裡的主子！</p>
+        <div class="fact-box" id="factDisplay">點擊按鈕獲取冷知識吧！</div>
+        <button class="btn" onclick="getRandomFact()">下一條冷知識 🐾</button>
+    </section>
+
+    <div class="cat-mascot-container">
+        <div class="cat-bubble" id="catBubble">喵嗚～</div>
+        <img src="" alt="英短公仔" class="cat-img" id="catMascot" onclick="clickCatMascot()">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 貓奴基地 - 給所有熱愛貓咪的人。 🐾</p>
+    </footer>
+
+    <script>
+        // 貓咪冷知識陣列
+        const catFacts = [
+            "貓咪的肉墊其實是牠們的「避震器」與排汗器官喔！",
+            "貓咪的聽覺非常靈敏，甚至能聽到人類聽不到的超音波。",
+            "每隻貓咪的鼻紋都是獨一無二的，就像人類的指紋一樣！",
+            "貓咪對你「慢眨眼」其實是貓界的「我愛你」的意思。🥰",
+            "貓咪跳躍的高度最高可以達到自己身高的 6 倍！",
+            "貓咪打招呼的方式是互相聞對方的臉和屁屁。"
+        ];
+
+        function getRandomFact() {
+            const factDisplay = document.getElementById('factDisplay');
+            const randomIndex = Math.floor(Math.random() * catFacts.length);
+            factDisplay.innerText = catFacts[randomIndex];
+        }
+
+        // 英短公仔點擊互動
+        const catQuotes = [
+            "喵嗚～肚子餓了啦！",
+            "大膽奴才，竟敢驚動本喵睡覺？",
+            "呼嚕呼嚕...摸得挺舒服的嘛！",
+            "罐罐呢？拿罐罐來換冷知識！",
+            "喵～世界 peace 🐾",
+            "（盯著你看，並抖了一下耳朵）"
+        ];
+        
+        let bubbleTimeout;
+
+        function clickCatMascot() {
+            const catImg = document.getElementById('catMascot');
+            const catBubble = document.getElementById('catBubble');
+            
+            // 1. 觸發跳動動畫
+            catImg.classList.remove('bounce-animation');
+            void catImg.offsetWidth; // 重新整理 DOM 以再次觸發動畫
+            catImg.classList.add('bounce-animation');
+            
+            // 2. 隨機顯示對話內容
+            const randomQuote = catQuotes[Math.floor(Math.random() * catQuotes.length)];
+            catBubble.innerText = randomQuote;
+            catBubble.classList.add('show');
+            
+            // 3. 3秒後自動收起對話框
+            clearTimeout(bubbleTimeout);
+            bubbleTimeout = setTimeout(() => {
+                catBubble.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
